@@ -1,0 +1,38 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ecom-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ecomm?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+
+  jpa:
+    # update = dev ke liye: missing tables/columns apne aap ban jayenge.
+    # Production mein "validate" ya "none" use karna.
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+app:
+  jwt:
+    # HS256 ke liye kam se kam 32 characters ki random string do (env se)
+    secret: ${JWT_SECRET:change-this-to-a-long-random-secret-at-least-32-chars}
+    expiration-minutes: 1440
+  upload-dir: ${UPLOAD_DIR:./uploads/products}
+  # false = OTP sirf console log hoga (dev), true = email jayega
+  mail-enabled: ${MAIL_ENABLED:false}
+  # Angular dev server ka origin (comma separated)
+  cors-origins: ${CORS_ORIGINS:http://localhost:4200}

@@ -1,6 +1,0 @@
-
-FROM tomcat:11.0-jdk21-temurin
-
-COPY E-com.war /usr/local/tomcat/webapps/ROOT.war
-
-EXPOSE 8080
